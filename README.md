@@ -1,4 +1,4 @@
-# RMinte-Orin-setup
+# RMinte-Orin-PaddleOCR-setup
 
 One-click installation script for **PaddlePaddle** and **PaddleOCR** on NVIDIA Jetson AGX Orin (SM87).
 
@@ -21,15 +21,15 @@ This repository provides an automated installation script that downloads and ins
 ### One-liner (creates new virtual environment)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/thomas-hiddenpeak/RMinte-Orin-setup/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/thomas-hiddenpeak/RMinte-Orin-PaddleOCR-setup/main/install.sh | bash
 ```
 
 ### Manual Installation
 
 ```bash
 # Clone this repository
-git clone https://github.com/thomas-hiddenpeak/RMinte-Orin-setup.git
-cd RMinte-Orin-setup
+git clone https://github.com/thomas-hiddenpeak/RMinte-Orin-PaddleOCR-setup.git
+cd RMinte-Orin-PaddleOCR-setup
 
 # Run the installation script (auto-detects uv or conda)
 chmod +x install.sh
