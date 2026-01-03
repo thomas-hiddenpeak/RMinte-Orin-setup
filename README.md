@@ -18,7 +18,7 @@ This repository provides an automated installation script that downloads and ins
 
 ## Quick Installation
 
-### One-liner
+### One-liner (creates new virtual environment)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/thomas-hiddenpeak/RMinte-Orin-setup/main/install.sh | bash
@@ -31,10 +31,49 @@ curl -fsSL https://raw.githubusercontent.com/thomas-hiddenpeak/RMinte-Orin-setup
 git clone https://github.com/thomas-hiddenpeak/RMinte-Orin-setup.git
 cd RMinte-Orin-setup
 
-# Run the installation script
+# Run the installation script (auto-detects uv or conda)
 chmod +x install.sh
 ./install.sh
+
+# Or specify environment name
+./install.sh myenv
+
+# Or use specific package manager
+./install.sh myenv --conda
+./install.sh myenv --uv
+
+# Or install to current active environment
+./install.sh --skip-env
 ```
+
+### Options
+
+| Option | Description |
+|--------|-------------|
+| `ENV_NAME` | Name for the virtual environment (default: `paddleocr-orin`) |
+| `--conda` | Force use conda for environment management |
+| `--uv` | Force use uv for environment management |
+| `--skip-env` | Skip environment creation, install to current environment |
+| `--help` | Show help message |
+
+## Run Tests
+
+After installation, run the comprehensive test script to verify everything works:
+
+```bash
+python test_paddleocr_agx.py
+```
+
+This tests:
+- Environment setup (PaddlePaddle, PaddleOCR, CUDA)
+- Text detection & recognition
+- OCR pipeline (Chinese & English)
+- Table recognition
+- Layout analysis
+- Formula recognition
+- Seal recognition
+- GPU memory management
+- Real image OCR
 
 ## What Gets Installed
 
